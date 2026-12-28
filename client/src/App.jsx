@@ -1,66 +1,35 @@
-import ThemeToggle from "./components/ThemeToggle/ThemeToggle";
+import Navbar from "./components/Navbar";
+import Hero from "./sections/Hero/Hero";
+import About from "./sections/About/About";
+import Skills from "./sections/Skills/Skills";
+import Experience from "./sections/Experience/Experience";
+import Projects from "./sections/Projects/Projects";
+import Education from "./sections/Education/Education";
+import Contact from "./sections/Contact/Contact";
+import Footer from "./sections/Footer/Footer";
+
+
+
 
 const App = () => {
-
   return (
+    <>
+      <Navbar />
 
-    <main className="theme-preview">
-
-      <div className="container">
-
-        <header className="preview-header">
-
-          <h2 className="gradient-text">
-            DV.
-          </h2>
-
-          <ThemeToggle />
-
-        </header>
-
-
-        <section className="preview-content">
-
-          <p className="preview-label">
-            HELLO, I'M
-          </p>
-
-          <h1>
-            Dinkal Varma.
-          </h1>
-
-          <h2 className="gradient-text">
-
-            MERN Stack Developer
-
-          </h2>
-
-          <p className="preview-description">
-
-            I build modern, responsive and
-            user-friendly web applications.
-
-          </p>
-
-
-          <div className="preview-card glass-card">
-
-            <h3>My Tech Stack</h3>
-
-            <p>
-              MongoDB · Express.js · React.js · Node.js
-            </p>
-
-          </div>
-
-        </section>
-
-      </div>
-
-    </main>
-
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education/>
+        <Contact/>
+        <Footer/>
+              
+              
+      </main>
+    </>
   );
-
 };
 
 export default App;

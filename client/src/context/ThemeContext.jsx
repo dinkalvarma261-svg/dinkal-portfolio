@@ -5,25 +5,35 @@ import {
   useState
 } from "react";
 
-const ThemeContext = createContext();
+
+const ThemeContext = createContext(null);
+
 
 export const ThemeProvider = ({ children }) => {
 
   const [theme, setTheme] = useState(() => {
 
+    if (typeof window === "undefined") {
+      return "dark";
+    }
+
     const savedTheme = localStorage.getItem("theme");
 
-    if (savedTheme) {
+    if (
+      savedTheme === "dark" ||
+      savedTheme === "light"
+    ) {
       return savedTheme;
     }
 
-    const systemTheme = window.matchMedia(
+    return window.matchMedia(
       "(prefers-color-scheme: dark)"
-    ).matches;
-
-    return systemTheme ? "dark" : "light";
+    ).matches
+      ? "dark"
+      : "light";
 
   });
+
 
   useEffect(() => {
 
@@ -36,32 +46,48 @@ export const ThemeProvider = ({ children }) => {
 
   }, [theme]);
 
+
   const toggleTheme = () => {
 
     setTheme((previousTheme) =>
-      previousTheme === "dark" ? "light" : "dark"
+      previousTheme === "dark"
+        ? "light"
+        : "dark"
     );
 
   };
 
+
   return (
+
     <ThemeContext.Provider
-      value={{ theme, toggleTheme }}
+      value={{
+        theme,
+        toggleTheme
+      }}
     >
+
       {children}
+
     </ThemeContext.Provider>
+
   );
+
 };
+
 
 export const useTheme = () => {
 
   const context = useContext(ThemeContext);
 
-  if (!context) {
+  if (context === null) {
+
     throw new Error(
       "useTheme must be used inside ThemeProvider"
     );
+
   }
 
   return context;
+
 };

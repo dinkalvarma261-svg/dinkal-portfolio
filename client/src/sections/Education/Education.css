@@ -1,0 +1,475 @@
+/* ================================
+   EDUCATION SECTION
+================================ */
+
+.education {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ================================
+   TIMELINE
+================================ */
+
+.education-timeline {
+  position: relative;
+
+  display: grid;
+
+  gap: 30px;
+
+  max-width: 900px;
+
+  margin: 65px auto 0;
+
+  padding-left: 45px;
+}
+
+.education-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 30px;
+  bottom: 30px;
+  left: 16px;
+
+  width: 2px;
+
+  background: linear-gradient(
+    180deg,
+    #a855f7,
+    #06b6d4
+  );
+
+  opacity: 0.5;
+}
+
+
+/* ================================
+   EDUCATION CARD
+================================ */
+
+.education-card {
+  position: relative;
+
+  padding: 30px;
+
+  border-radius: 24px;
+
+  --edu-color: #a855f7;
+
+  --edu-soft: rgba(168, 85, 247, 0.1);
+
+  --edu-border: rgba(168, 85, 247, 0.3);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* ================================
+   CARD COLORS
+================================ */
+
+.education-card.purple {
+  --edu-color: #a855f7;
+
+  --edu-soft: rgba(168, 85, 247, 0.1);
+
+  --edu-border: rgba(168, 85, 247, 0.3);
+}
+
+.education-card.cyan {
+  --edu-color: #06b6d4;
+
+  --edu-soft: rgba(6, 182, 212, 0.1);
+
+  --edu-border: rgba(6, 182, 212, 0.3);
+}
+
+
+.education-card:hover {
+  border-color: var(--edu-border);
+
+  box-shadow:
+    0 15px 45px var(--edu-soft);
+}
+
+
+/* ================================
+   TIMELINE ICON
+================================ */
+
+.education-icon {
+  position: absolute;
+
+  top: 28px;
+
+  left: -55px;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--edu-color);
+
+  background: var(--bg-secondary, #151522);
+
+  border: 1px solid var(--edu-border);
+
+  border-radius: 15px;
+
+  z-index: 2;
+}
+
+
+/* ================================
+   TOP ROW
+================================ */
+
+.education-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+
+.education-number {
+  color: var(--edu-color);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+}
+
+
+.education-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 13px;
+
+  color: #22c55e;
+
+  background: rgba(34, 197, 94, 0.1);
+
+  border: 1px solid rgba(34, 197, 94, 0.2);
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+
+/* ================================
+   DEGREE
+================================ */
+
+.education-degree {
+  color: var(--text-primary);
+
+  font-size: clamp(21px, 3vw, 28px);
+
+  line-height: 1.35;
+
+  font-weight: 700;
+
+  margin-bottom: 14px;
+}
+
+
+/* ================================
+   UNIVERSITY
+================================ */
+
+.education-university {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  color: var(--edu-color);
+
+  font-size: 17px;
+
+  line-height: 1.5;
+
+  font-weight: 600;
+
+  margin-bottom: 14px;
+}
+
+.education-university svg {
+  flex-shrink: 0;
+
+  margin-top: 3px;
+}
+
+
+/* ================================
+   DURATION
+================================ */
+
+.education-duration {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+
+  margin-bottom: 22px;
+}
+
+
+/* ================================
+   DESCRIPTION
+================================ */
+
+.education-description {
+  color: var(--text-secondary);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  margin-bottom: 25px;
+}
+
+
+/* ================================
+   SUBJECT TAGS
+================================ */
+
+.education-subjects {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding-top: 20px;
+
+  border-top:
+    1px solid rgba(128, 128, 128, 0.15);
+}
+
+
+.education-subject {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 12px;
+
+  color: var(--edu-color);
+
+  background: var(--edu-soft);
+
+  border: 1px solid var(--edu-border);
+
+  border-radius: 8px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  transition: 0.3s ease;
+}
+
+.education-subject:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ================================
+   LIGHT THEME
+================================ */
+
+[data-theme="light"] .education-card.purple {
+  --edu-color: #7c3aed;
+}
+
+[data-theme="light"] .education-card.cyan {
+  --edu-color: #0891b2;
+}
+
+[data-theme="light"] .education-status {
+  color: #15803d;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.education-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 35px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+.education-footer > span {
+  width: 8px;
+
+  height: 8px;
+
+  background: #a855f7;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px #a855f7;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+
+  .education-timeline {
+    margin-top: 50px;
+
+    padding-left: 35px;
+  }
+
+  .education-timeline::before {
+    left: 11px;
+  }
+
+  .education-icon {
+    left: -44px;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+  }
+
+  .education-icon svg {
+    width: 23px;
+
+    height: 23px;
+  }
+
+  .education-card {
+    padding: 25px;
+  }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+  .education-timeline {
+    padding-left: 24px;
+
+    gap: 20px;
+  }
+
+  .education-timeline::before {
+    left: 7px;
+  }
+
+  .education-icon {
+    top: 22px;
+
+    left: -32px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 9px;
+  }
+
+  .education-icon svg {
+    width: 19px;
+
+    height: 19px;
+  }
+
+  .education-card {
+    padding: 20px 16px;
+
+    border-radius: 18px;
+  }
+
+  .education-degree {
+    font-size: 20px;
+  }
+
+  .education-university {
+    font-size: 15px;
+  }
+
+  .education-subject {
+    padding: 7px 10px;
+
+    font-size: 12px;
+  }
+
+}
+
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .education-card,
+  .education-subject {
+    transition: none;
+  }
+
+  .education-subject:hover {
+    transform: none;
+  }
+
+}

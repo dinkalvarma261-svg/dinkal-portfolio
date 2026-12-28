@@ -1,24 +1,63 @@
+# ============================
 # Dependencies
-node_modules/
-client/node_modules/
-server/node_modules/
+# ============================
 
+node_modules/
+
+# ============================
 # Environment variables
+# ============================
+
 .env
 .env.*
+!.env.example
 
-# Build files
+# ============================
+# Production build
+# ============================
+
 dist/
-client/dist/
 build/
+coverage/
 
+# ============================
 # Logs
+# ============================
+
+logs/
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# VS Code settings
+# ============================
+# Environment and cache
+# ============================
+
+.vite/
+.cache/
+.temp/
+tmp/
+
+# ============================
+# Editor files
+# ============================
+
 .vscode/
+.idea/
 
-# System files
+# ============================
+# Operating system
+# ============================
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# ============================
+# Certificates and private keys
+# ============================
+
+*.pem
+*.key

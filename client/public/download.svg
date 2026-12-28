@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+
+  <rect width="64" height="64" rx="14" fill="#121220"></rect>
+
+  <text x="8" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">
+    DV
+  </text>
+
+  <circle cx="53" cy="42" r="4" fill="#8b5cf6"></circle>
+
+</svg>
