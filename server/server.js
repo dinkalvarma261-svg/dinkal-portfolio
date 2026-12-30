@@ -1,124 +1,71 @@
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
-
 const contactRoutes = require("./routes/contactRoutes");
-
-
-/* ================================
-   ENVIRONMENT CONFIG
-================================ */
 
 dotenv.config();
 
-
-/* ================================
-   EXPRESS APP
-================================ */
-
 const app = express();
 
-
+// Allowed frontend URLs
 const allowedOrigins = [
   "http://localhost:5173",
   process.env.CLIENT_URL
 ].filter(Boolean);
 
+// CORS configuration
 app.use(
   cors({
     origin: function (origin, callback) {
-
-      // Allow requests without an origin
-      if (!origin) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      // Allow configured frontend URLs
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
-      // Reject other origins
-      return callback(
-        new Error("Not allowed by CORS")
-      );
+      return callback(new Error("Not allowed by CORS"));
     },
-
-    methods: ["GET", "POST", "OPTIONS"]
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"]
   })
 );
 
-/* ================================
-   ROOT ROUTE
-================================ */
+// IMPORTANT: Parse incoming JSON requests
+app.use(express.json());
 
+// Root route
 app.get("/", (req, res) => {
-
   res.status(200).json({
-
     success: true,
-
     message: "Portfolio API is running 🚀"
-
   });
-
 });
 
-
-/* ================================
-   API ROUTES
-================================ */
-
+// Contact API
 app.use("/api/contact", contactRoutes);
 
-
-/* ================================
-   NOT FOUND ROUTE
-================================ */
-
+// Not found
 app.use((req, res) => {
-
   res.status(404).json({
-
     success: false,
-
     message: "Route not found"
-
   });
-
 });
 
-
-/* ================================
-   START SERVER
-================================ */
-
+// Start server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-
   try {
-
     await connectDB();
 
     app.listen(PORT, () => {
-
-      console.log(
-        `Server running on http://localhost:${PORT}`
-      );
-
+      console.log(`Server running on port ${PORT}`);
     });
-
   } catch (error) {
-
-    console.error(
-      `Server Error: ${error.message}`
-    );
-
+    console.error(`Server Error: ${error.message}`);
     process.exit(1);
-
   }
 };
 
