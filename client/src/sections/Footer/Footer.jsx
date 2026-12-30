@@ -1,5 +1,3 @@
-import {  } from "framer-motion";
-
 import {
   Heart,
   Code2
@@ -85,7 +83,7 @@ const Footer = () => {
 
           </div>
 
-
+          
         
         </div>
 
